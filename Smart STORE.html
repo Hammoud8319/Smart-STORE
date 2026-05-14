@@ -3,1564 +3,759 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart STORE | متجرك الذكي للخدمات الرقمية</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <title>متجر WEGED | خدمات رقمية متكاملة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #6366f1;
-            --primary-dark: #4f46e5;
-            --primary-light: #818cf8;
-            --secondary: #06b6d4;
+            --primary: #0088cc;
+            --primary-dark: #0077b3;
+            --secondary: #25d366;
             --accent: #f59e0b;
-            --dark: #0f172a;
-            --darker: #020617;
-            --card: #1e293b;
-            --card-hover: #334155;
-            --text: #f1f5f9;
-            --text-muted: #94a3b8;
-            --success: #10b981;
-            --danger: #ef4444;
-            --gradient-1: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
-            --gradient-2: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
-            --gradient-3: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+            --dark: #1a1a2e;
+            --darker: #0f0f1a;
+            --card-bg: #1e1e3f;
+            --text: #e0e0e0;
+            --text-light: #a0a0c0;
+            --border: rgba(255,255,255,0.08);
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Cairo', sans-serif;
+            font-family: 'Tajawal', sans-serif;
             background: var(--darker);
             color: var(--text);
+            line-height: 1.7;
             overflow-x: hidden;
         }
 
-        ::-webkit-scrollbar {
-            width: 8px;
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
         }
-        ::-webkit-scrollbar-track {
-            background: var(--dark);
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0,136,204,0.3); }
+            50% { box-shadow: 0 0 40px rgba(0,136,204,0.6); }
         }
-        ::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 4px;
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
-        #particles-canvas {
+        /* Particles */
+        .particles {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 4px; height: 4px;
+            background: rgba(0,136,204,0.3);
+            border-radius: 50%;
+            animation: float-particle 15s infinite;
+        }
+        @keyframes float-particle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
         }
 
-        nav {
+        /* Navbar */
+        .navbar {
             position: fixed;
-            top: 0;
-            width: 100%;
+            top: 0; left: 0; right: 0;
             z-index: 1000;
-            background: rgba(15, 23, 42, 0.8);
+            padding: 15px 30px;
+            background: rgba(15,15,26,0.85);
             backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
-            transition: all 0.3s ease;
-        }
-
-        nav.scrolled {
-            background: rgba(15, 23, 42, 0.95);
-            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.15);
-        }
-
-        .nav-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            text-decoration: none;
-        }
-
-        .logo-icon {
-            width: 45px;
-            height: 45px;
-            background: var(--gradient-1);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-            color: white;
-            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.4); }
-            50% { box-shadow: 0 0 40px rgba(99, 102, 241, 0.7); }
-        }
-
-        .logo-text {
-            font-size: 1.5rem;
-            font-weight: 800;
-            background: var(--gradient-1);
+        .navbar .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #0088cc, #00d4ff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-
+        .navbar .logo i { font-size: 1.8rem; }
         .nav-links {
             display: flex;
-            gap: 2rem;
+            gap: 30px;
             list-style: none;
         }
-
         .nav-links a {
-            color: var(--text-muted);
+            color: var(--text-light);
             text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
+            font-weight: 500;
+            transition: 0.3s;
             position: relative;
-            padding: 0.5rem 0;
         }
-
+        .nav-links a:hover { color: var(--primary); }
         .nav-links a::after {
             content: '';
             position: absolute;
-            bottom: 0;
-            right: 0;
-            width: 0;
-            height: 2px;
-            background: var(--gradient-1);
-            transition: width 0.3s ease;
+            bottom: -5px; right: 0;
+            width: 0; height: 2px;
+            background: var(--primary);
+            transition: 0.3s;
         }
+        .nav-links a:hover::after { width: 100%; }
 
-        .nav-links a:hover {
-            color: var(--text);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .nav-cta {
-            background: var(--gradient-1);
-            color: white;
-            padding: 0.6rem 1.5rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
-        }
-
-        .nav-cta:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text);
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
+        /* Hero */
         .hero {
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            position: relative;
-            padding: 8rem 2rem 4rem;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 600px;
-            height: 600px;
-            background: var(--gradient-1);
-            border-radius: 50%;
-            filter: blur(150px);
-            opacity: 0.15;
-            animation: float 6s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translate(-50%, -50%) scale(1); }
-            50% { transform: translate(-50%, -55%) scale(1.1); }
-        }
-
-        .hero-content {
             text-align: center;
-            max-width: 900px;
-            z-index: 1;
+            padding: 120px 20px 60px;
+            position: relative;
+            background: radial-gradient(ellipse at center, #1a1a3e 0%, #0f0f1a 70%);
         }
-
+        .hero-content { position: relative; z-index: 2; max-width: 800px; }
         .hero-badge {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            background: rgba(99, 102, 241, 0.15);
-            border: 1px solid rgba(99, 102, 241, 0.3);
-            padding: 0.5rem 1.2rem;
+            gap: 8px;
+            background: rgba(0,136,204,0.15);
+            border: 1px solid rgba(0,136,204,0.3);
+            padding: 8px 20px;
             border-radius: 50px;
             font-size: 0.9rem;
-            color: var(--primary-light);
-            margin-bottom: 2rem;
-            animation: fadeInUp 0.8s ease;
+            color: var(--primary);
+            margin-bottom: 25px;
+            animation: slideUp 0.6s ease;
         }
-
-        .hero-badge i {
-            animation: spin 3s linear infinite;
-        }
-
-        @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
+        .hero-badge i { animation: pulse-glow 2s infinite; border-radius: 50%; }
         .hero h1 {
-            font-size: 4rem;
-            font-weight: 800;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
             line-height: 1.2;
-            margin-bottom: 1.5rem;
-            animation: fadeInUp 0.8s ease 0.2s both;
+            animation: slideUp 0.7s ease 0.1s both;
         }
-
         .hero h1 span {
-            background: var(--gradient-1);
+            background: linear-gradient(135deg, #0088cc, #00d4ff, #25d366);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-clip: text;
         }
-
         .hero p {
-            font-size: 1.3rem;
-            color: var(--text-muted);
-            margin-bottom: 2.5rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-            animation: fadeInUp 0.8s ease 0.4s both;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            animation: slideUp 0.7s ease 0.2s both;
         }
-
         .hero-buttons {
             display: flex;
-            gap: 1rem;
+            gap: 15px;
             justify-content: center;
             flex-wrap: wrap;
-            animation: fadeInUp 0.8s ease 0.6s both;
+            animation: slideUp 0.7s ease 0.3s both;
         }
-
-        .btn-primary {
-            background: var(--gradient-1);
-            color: white;
-            padding: 1rem 2.5rem;
-            border-radius: 50px;
-            text-decoration: none;
+        .btn {
+            padding: 14px 35px;
+            border-radius: 12px;
+            font-size: 1rem;
             font-weight: 700;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
-            border: none;
-            cursor: pointer;
+            text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
         }
-
+        .btn-primary {
+            background: linear-gradient(135deg, #0088cc, #006699);
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,136,204,0.3);
+        }
         .btn-primary:hover {
             transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.5);
+            box-shadow: 0 15px 40px rgba(0,136,204,0.5);
         }
-
         .btn-secondary {
-            background: transparent;
+            background: rgba(255,255,255,0.05);
             color: var(--text);
-            padding: 1rem 2.5rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1.1rem;
-            border: 2px solid rgba(99, 102, 241, 0.3);
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
+            border: 1px solid var(--border);
         }
-
         .btn-secondary:hover {
-            border-color: var(--primary);
-            background: rgba(99, 102, 241, 0.1);
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-3px);
+        }
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            box-shadow: 0 10px 30px rgba(37,211,102,0.3);
+        }
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(37,211,102,0.5);
         }
 
-        .hero-stats {
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-            margin-top: 4rem;
-            animation: fadeInUp 0.8s ease 0.8s both;
+        /* Floating icons */
+        .float-icon {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.08;
+            animation: float 6s ease-in-out infinite;
         }
+        .float-icon:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; }
+        .float-icon:nth-child(2) { top: 25%; right: 12%; animation-delay: 1s; }
+        .float-icon:nth-child(3) { bottom: 20%; left: 15%; animation-delay: 2s; }
+        .float-icon:nth-child(4) { bottom: 30%; right: 10%; animation-delay: 3s; }
 
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 800;
-            background: var(--gradient-1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .stat-label {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .services {
-            padding: 6rem 2rem;
-            max-width: 1400px;
+        /* Section */
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
             margin: 0 auto;
+            position: relative;
+            z-index: 2;
         }
-
         .section-header {
             text-align: center;
-            margin-bottom: 4rem;
+            margin-bottom: 60px;
         }
-
         .section-header h2 {
             font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
+            font-weight: 900;
+            margin-bottom: 15px;
         }
-
         .section-header h2 span {
-            background: var(--gradient-1);
+            background: linear-gradient(135deg, #0088cc, #00d4ff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-clip: text;
         }
-
         .section-header p {
-            color: var(--text-muted);
+            color: var(--text-light);
             font-size: 1.1rem;
-            max-width: 600px;
-            margin: 0 auto;
         }
 
+        /* Services Grid */
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
         }
-
         .service-card {
-            background: var(--card);
-            border-radius: 24px;
-            padding: 2.5rem;
-            border: 1px solid rgba(99, 102, 241, 0.1);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
             transition: all 0.4s ease;
             position: relative;
-            overflow: hidden;
-            cursor: pointer;
         }
-
         .service-card::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--gradient-1);
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #0088cc, #00d4ff, #25d366);
             opacity: 0;
-            transition: opacity 0.4s ease;
-            z-index: 0;
+            transition: 0.4s;
         }
-
-        .service-card:hover::before {
-            opacity: 0.05;
-        }
-
+        .service-card:hover::before { opacity: 1; }
         .service-card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(99, 102, 241, 0.3);
-            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.15);
+            transform: translateY(-8px);
+            border-color: rgba(0,136,204,0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+        .service-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+        .service-card:hover .service-img { transform: scale(1.05); }
+        .service-body {
+            padding: 25px;
+        }
+        .service-icon {
+            width: 55px; height: 55px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        .service-card h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .service-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+        .service-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .service-actions .btn {
+            padding: 10px 20px;
+            font-size: 0.85rem;
+            flex: 1;
+            justify-content: center;
         }
 
-        .service-icon {
-            width: 70px;
-            height: 70px;
+        /* Features */
+        .features {
+            background: rgba(0,136,204,0.05);
+            border-radius: 30px;
+            padding: 60px 40px;
+            margin: 60px auto;
+            border: 1px solid var(--border);
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        .feature-item {
+            padding: 20px;
+        }
+        .feature-icon {
+            width: 70px; height: 70px;
             border-radius: 20px;
+            background: rgba(0,136,204,0.1);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-            position: relative;
-            z-index: 1;
+            margin: 0 auto 15px;
+            color: var(--primary);
         }
-
-        .service-card:nth-child(1) .service-icon { background: var(--gradient-1); }
-        .service-card:nth-child(2) .service-icon { background: var(--gradient-2); }
-        .service-card:nth-child(3) .service-icon { background: var(--gradient-3); }
-        .service-card:nth-child(4) .service-icon { background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%); }
-        .service-card:nth-child(5) .service-icon { background: linear-gradient(135deg, #f59e0b 0%, #10b981 100%); }
-        .service-card:nth-child(6) .service-icon { background: linear-gradient(135deg, #ef4444 0%, #f59e0b 100%); }
-
-        .service-card h3 {
-            font-size: 1.4rem;
-            font-weight: 700;
-            margin-bottom: 0.75rem;
-            position: relative;
-            z-index: 1;
+        .feature-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
         }
-
-        .service-card p {
-            color: var(--text-muted);
-            line-height: 1.7;
-            margin-bottom: 1.5rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .service-features {
-            list-style: none;
-            margin-bottom: 1.5rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .service-features li {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--text-muted);
+        .feature-item p {
+            color: var(--text-light);
             font-size: 0.9rem;
-            margin-bottom: 0.5rem;
         }
 
-        .service-features li i {
-            color: var(--success);
-            font-size: 0.8rem;
-        }
-
-        .service-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--primary-light);
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
+        /* Contact */
+        .contact-section {
+            background: linear-gradient(135deg, rgba(0,136,204,0.1), rgba(37,211,102,0.05));
+            border-radius: 30px;
+            padding: 60px;
+            text-align: center;
+            border: 1px solid var(--border);
             position: relative;
-            z-index: 1;
+            overflow: hidden;
         }
-
-        .service-btn:hover {
-            gap: 1rem;
-            color: var(--text);
-        }
-
-        .products {
-            padding: 6rem 2rem;
-            background: var(--dark);
-            position: relative;
-        }
-
-        .products::before {
+        .contact-section::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(0,136,204,0.05) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
         }
-
-        .products-container {
-            max-width: 1400px;
-            margin: 0 auto;
+        .contact-content { position: relative; z-index: 2; }
+        .contact-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
         }
-
-        .products-tabs {
+        .contact-section p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        .contact-options {
             display: flex;
+            gap: 20px;
             justify-content: center;
-            gap: 1rem;
-            margin-bottom: 3rem;
             flex-wrap: wrap;
         }
-
-        .tab-btn {
-            background: var(--card);
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            color: var(--text-muted);
-            padding: 0.8rem 1.5rem;
-            border-radius: 50px;
-            cursor: pointer;
-            font-family: 'Cairo', sans-serif;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .tab-btn.active {
-            background: var(--gradient-1);
-            color: white;
-            border-color: transparent;
-            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.3);
-        }
-
-        .tab-btn:hover:not(.active) {
-            border-color: var(--primary);
+        .contact-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            min-width: 250px;
+            transition: 0.3s;
+            text-decoration: none;
             color: var(--text);
         }
-
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-
-        .product-card {
-            background: var(--card);
-            border-radius: 20px;
-            overflow: hidden;
-            border: 1px solid rgba(99, 102, 241, 0.1);
-            transition: all 0.4s ease;
-        }
-
-        .product-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-            border-color: rgba(99, 102, 241, 0.3);
-        }
-
-        .product-image {
-            height: 180px;
-            background: var(--gradient-1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .product-image::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 50%;
-            background: linear-gradient(transparent, var(--card));
-        }
-
-        .product-info {
-            padding: 1.5rem;
-        }
-
-        .product-tag {
-            display: inline-block;
-            background: rgba(99, 102, 241, 0.15);
-            color: var(--primary-light);
-            padding: 0.3rem 0.8rem;
-            border-radius: 50px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            margin-bottom: 0.75rem;
-        }
-
-        .product-info h4 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .product-info p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-        }
-
-        .product-btn {
-            width: 100%;
-            background: var(--gradient-1);
-            color: white;
-            border: none;
-            padding: 0.8rem;
-            border-radius: 12px;
-            cursor: pointer;
-            font-family: 'Cairo', sans-serif;
-            font-weight: 700;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .product-btn:hover {
-            transform: scale(1.02);
-            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.4);
-        }
-
-        .features {
-            padding: 6rem 2rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .feature-box {
-            text-align: center;
-            padding: 2rem;
-            background: var(--card);
-            border-radius: 20px;
-            border: 1px solid rgba(99, 102, 241, 0.1);
-            transition: all 0.4s ease;
-        }
-
-        .feature-box:hover {
+        .contact-card:hover {
+            background: rgba(255,255,255,0.06);
             transform: translateY(-5px);
-            border-color: rgba(99, 102, 241, 0.3);
-            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.1);
+            border-color: rgba(0,136,204,0.3);
         }
-
-        .feature-box i {
+        .contact-card i {
             font-size: 2.5rem;
-            margin-bottom: 1rem;
-            background: var(--gradient-1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            margin-bottom: 15px;
+            display: block;
         }
-
-        .feature-box h4 {
+        .contact-card.telegram i { color: #0088cc; }
+        .contact-card.whatsapp i { color: #25d366; }
+        .contact-card h4 {
             font-size: 1.2rem;
-            margin-bottom: 0.5rem;
+            margin-bottom: 8px;
         }
-
-        .feature-box p {
-            color: var(--text-muted);
+        .contact-card span {
+            color: var(--text-light);
             font-size: 0.9rem;
         }
 
-        .cta {
-            padding: 6rem 2rem;
+        /* Footer */
+        .footer {
             text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cta::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 800px;
-            height: 400px;
-            background: var(--gradient-1);
-            border-radius: 50%;
-            filter: blur(150px);
-            opacity: 0.1;
-        }
-
-        .cta-container {
-            max-width: 700px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
-
-        .cta h2 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
-        }
-
-        .cta p {
-            color: var(--text-muted);
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-        }
-
-        footer {
-            background: var(--dark);
-            border-top: 1px solid rgba(99, 102, 241, 0.1);
-            padding: 4rem 2rem 2rem;
-        }
-
-        .footer-container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-            margin-bottom: 3rem;
-        }
-
-        .footer-brand {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 1rem;
-        }
-
-        .footer-brand .logo-icon {
-            width: 40px;
-            height: 40px;
-            font-size: 1.1rem;
-        }
-
-        .footer-brand .logo-text {
-            font-size: 1.3rem;
-        }
-
-        .footer-about p {
-            color: var(--text-muted);
-            line-height: 1.7;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
             font-size: 0.9rem;
         }
-
-        .footer-links h4 {
-            font-size: 1.1rem;
-            margin-bottom: 1.5rem;
-            color: var(--text);
-        }
-
-        .footer-links ul {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 0.75rem;
-        }
-
-        .footer-links a {
-            color: var(--text-muted);
+        .footer a {
+            color: var(--primary);
             text-decoration: none;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
         }
 
-        .footer-links a:hover {
-            color: var(--primary-light);
-            padding-right: 0.5rem;
-        }
-
-        .footer-social {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1.5rem;
-        }
-
-        .social-link {
-            width: 45px;
-            height: 45px;
-            border-radius: 12px;
-            background: var(--card);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            text-decoration: none;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(99, 102, 241, 0.1);
-        }
-
-        .social-link:hover {
-            background: var(--gradient-1);
-            color: white;
-            transform: translateY(-3px);
-            border-color: transparent;
-        }
-
-        .footer-bottom {
-            border-top: 1px solid rgba(99, 102, 241, 0.1);
-            padding-top: 2rem;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(10px);
-            z-index: 2000;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        .modal {
-            background: var(--card);
-            border-radius: 24px;
-            padding: 2.5rem;
-            max-width: 500px;
-            width: 100%;
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            position: relative;
-            animation: modalIn 0.4s ease;
-        }
-
-        @keyframes modalIn {
-            from {
-                opacity: 0;
-                transform: scale(0.9) translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 1.5rem;
-            left: 1.5rem;
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            font-size: 1.5rem;
-            cursor: pointer;
-            transition: color 0.3s ease;
-        }
-
-        .modal-close:hover {
-            color: var(--danger);
-        }
-
-        .modal-icon {
-            width: 80px;
-            height: 80px;
-            background: var(--gradient-1);
-            border-radius: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.5rem;
-            margin: 0 auto 1.5rem;
-        }
-
-        .modal h3 {
-            text-align: center;
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .modal p {
-            text-align: center;
-            color: var(--text-muted);
-            margin-bottom: 2rem;
-        }
-
-        .modal-form input,
-        .modal-form textarea,
-        .modal-form select {
-            width: 100%;
-            background: var(--dark);
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            border-radius: 12px;
-            padding: 1rem;
-            color: var(--text);
-            font-family: 'Cairo', sans-serif;
-            margin-bottom: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .modal-form input:focus,
-        .modal-form textarea:focus,
-        .modal-form select:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 20px rgba(99, 102, 241, 0.1);
-        }
-
-        .modal-form textarea {
-            min-height: 100px;
-            resize: vertical;
-        }
-
-        .modal-submit {
-            width: 100%;
-            background: var(--gradient-1);
-            color: white;
-            border: none;
-            padding: 1rem;
-            border-radius: 12px;
-            font-family: 'Cairo', sans-serif;
-            font-weight: 700;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .modal-submit:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
-        }
-
-        .toast {
-            position: fixed;
-            bottom: 2rem;
-            left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            background: var(--card);
-            border: 1px solid rgba(99, 102, 241, 0.3);
-            border-radius: 16px;
-            padding: 1rem 2rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            z-index: 3000;
-            opacity: 0;
-            transition: all 0.4s ease;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .toast.show {
-            transform: translateX(-50%) translateY(0);
-            opacity: 1;
-        }
-
-        .toast-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--gradient-1);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-        }
-
-        .toast-content h4 {
-            font-size: 1rem;
-            margin-bottom: 0.25rem;
-        }
-
-        .toast-content p {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 100%;
-                right: 0;
-                width: 100%;
-                background: var(--dark);
-                flex-direction: column;
-                padding: 2rem;
-                gap: 1.5rem;
-                border-top: 1px solid rgba(99, 102, 241, 0.2);
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .mobile-menu-btn {
-                display: block;
-            }
-
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-            }
-
-            .hero-stats {
-                flex-direction: column;
-                gap: 1.5rem;
-            }
-
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .products-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .products-tabs {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .tab-btn {
-                width: 100%;
-                justify-content: center;
-            }
-        }
-
+        /* Scroll reveal */
         .reveal {
             opacity: 0;
-            transform: translateY(50px);
+            transform: translateY(40px);
             transition: all 0.8s ease;
         }
-
         .reveal.active {
             opacity: 1;
             transform: translateY(0);
         }
 
-        .loader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--darker);
-            z-index: 5000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            gap: 1.5rem;
-            transition: opacity 0.5s ease, visibility 0.5s ease;
-        }
-
-        .loader.hidden {
-            opacity: 0;
-            visibility: hidden;
-        }
-
-        .loader-spinner {
-            width: 60px;
-            height: 60px;
-            border: 3px solid rgba(99, 102, 241, 0.2);
-            border-top-color: var(--primary);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        .loader-text {
-            font-size: 1.2rem;
-            font-weight: 700;
-            background: var(--gradient-1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        /* Mobile */
+        @media (max-width: 768px) {
+            .navbar { padding: 12px 15px; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .section { padding: 50px 15px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .contact-section { padding: 40px 20px; }
+            .features { padding: 40px 20px; }
         }
     </style>
 <base target="_blank">
 </head>
 <body>
-    <!-- Loading Screen -->
-    <div class="loader" id="loader">
-        <div class="loader-spinner"></div>
-        <div class="loader-text">Smart STORE</div>
-    </div>
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
 
-    <!-- Particles Canvas -->
-    <canvas id="particles-canvas"></canvas>
-
-    <!-- Navigation -->
-    <nav id="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo">
-                <div class="logo-icon">
-                    <i class="fas fa-bolt"></i>
-                </div>
-                <span class="logo-text">Smart STORE</span>
-            </a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home">الرئيسية</a></li>
-                <li><a href="#services">خدماتنا</a></li>
-                <li><a href="#products">المنتجات</a></li>
-                <li><a href="#features">لماذا نحن</a></li>
-                <li><a href="#contact">تواصل معنا</a></li>
-            </ul>
-            <a href="https://t.me/WEGED0062" target="_blank" class="nav-cta">
-                <i class="fab fa-telegram"></i> طلب خدمة
-            </a>
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
-                <i class="fas fa-bars"></i>
-            </button>
-        </div>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo"><i class="fab fa-telegram"></i> Smart STORE</div>
+        <ul class="nav-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#services">الخدمات</a></li>
+            <li><a href="#features">مميزاتنا</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section class="hero" id="home">
+        <i class="fab fa-telegram float-icon"></i>
+        <i class="fab fa-whatsapp float-icon"></i>
+        <i class="fas fa-gamepad float-icon"></i>
+        <i class="fas fa-star float-icon"></i>
+
         <div class="hero-content">
             <div class="hero-badge">
-                <i class="fas fa-star"></i>
-                متجرك الموثوق للخدمات الرقمية
-            </div>
-            <h1>
-                Smart STORE<br>
-                <span>خدمات رقمية بذكاء</span>
-            </h1>
-            <p>
-                وجهتك الأولى لجميع احتياجاتك الرقمية. شحن الأرقام، الألعاب، التطبيقات، 
-                التواصل الاجتماعي، وحجز الجوازات - كل ذلك في مكان واحد.
-            </p>
-            <div class="hero-buttons">
-                <a href="#services" class="btn-primary">
-                    <i class="fas fa-rocket"></i> اكتشف الخدمات
-                </a>
-                <a href="https://t.me/WEGED0062" target="_blank" class="btn-secondary">
-                    <i class="fab fa-telegram"></i> تواصل عبر Telegram
-                </a>
-            </div>
-            <div class="hero-stats">
-                <div class="stat-item">
-                    <div class="stat-number" data-count="5000">0</div>
-                    <div class="stat-label">عميل سعيد</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number" data-count="50">0</div>
-                    <div class="stat-label">خدمة متاحة</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number" data-count="99">0</div>
-                    <div class="stat-label">% رضا العملاء</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section class="services" id="services">
-        <div class="section-header reveal">
-            <h2>خدماتنا <span>المتنوعة</span></h2>
-            <p>نقدم لك مجموعة شاملة من الخدمات الرقمية عالية الجودة</p>
-        </div>
-        <div class="services-grid">
-            <div class="service-card reveal" onclick="openServiceModal('numbers')">
-                <div class="service-icon">
-                    <i class="fas fa-mobile-alt"></i>
-                </div>
-                <h3>شحن نجوم</h3>
-                <p>شحن رصيد نجوم بسرعة فائقة في التوصيل. الأرقام المتوفرة باستمرار بأفضل الجودة.</p>
-                <ul class="service-features">
-                    <li><i class="fas fa-check"></i> شحن فوري</li>
-                    <li><i class="fas fa-check"></i> جودة عالية</li>
-                    <li><i class="fas fa-check"></i> دعم 24/7</li>
-                </ul>
-                <a href="https://t.me/WEGED0062" target="_blank" class="service-btn">
-                    اطلب الآن <i class="fas fa-arrow-left"></i>
-                </a>
-            </div>
-
-            <div class="service-card reveal" onclick="openServiceModal('games')">
-                <div class="service-icon">
-                    <i class="fas fa-gamepad"></i>
-                </div>
-                <h3>قسم الألعاب</h3>
-                <p>شحن جواهر وأرصدة الألعاب الشهيرة. PUBG, Free Fire, Call of Duty والمزيد.</p>
-                <ul class="service-features">
-                    <li><i class="fas fa-check"></i> شحن آمن 100%</li>
-                    <li><i class="fas fa-check"></i> جميع الألعاب</li>
-                    <li><i class="fas fa-check"></i> عروض يومية</li>
-                </ul>
-                <a href="https://t.me/WEGED0062" target="_blank" class="service-btn">
-                    اطلب الآن <i class="fas fa-arrow-left"></i>
-                </a>
-            </div>
-
-            <div class="service-card reveal" onclick="openServiceModal('premium')">
-                <div class="service-icon">
-                    <i class="fas fa-crown"></i>
-                </div>
-                <h3>تفعيل مميز</h3>
-                <p>telegram premium</p>
-                <ul class="service-features">
-                    <li><i class="fas fa-check"></i> حسابات رسمية</li>
-                    <li><i class="fas fa-check"></i> ضمان الاستمرارية</li>
-                    <li><i class="fas fa-check"></i> تفعيل فوري</li>
-                </ul>
-                <a href="https://t.me/WEGED0062" target="_blank" class="service-btn">
-                    اطلب الآن <i class="fas fa-arrow-left"></i>
-                </a>
-            </div>
-
-            <div class="service-card reveal" onclick="openServiceModal('apps')">
-                <div class="service-icon">
-                    <i class="fas fa-mobile-alt"></i>
-                </div>
-                <h3>شحن جميع التطبيقات</h3>
-                <p>شحن رصيد واشتراكات جميع التطبيقات الشهيرة. وكل ما تحتاجه.</p>
-                <ul class="service-features">
-                    <li><i class="fas fa-check"></i> تغطية شاملة</li>
-                    <li><i class="fas fa-check"></i> شحن فوري</li>
-                    <li><i class="fas fa-check"></i> دعم متعدد</li>
-                </ul>
-                <a href="https://t.me/WEGED0062" target="_blank" class="service-btn">
-                    اطلب الآن <i class="fas fa-arrow-left"></i>
-                </a>
-            </div>
-
-            <div class="service-card reveal" onclick="openServiceModal('social')">
-                <div class="service-icon">
-                    <i class="fas fa-hashtag"></i>
-                </div>
-                <h3>التواصل الاجتماعي</h3>
-                <p>خدمات التواصل الاجتماعي المتكاملة. متابعين، لايكات، مشاهدات، تعليقات لجميع المنصات بجودة عالية.</p>
-                <ul class="service-features">
-                    <li><i class="fas fa-check"></i> جميع المنصات</li>
-                    <li><i class="fas fa-check"></i> جودة حقيقية</li>
-                    <li><i class="fas fa-check"></i> سرعة تنفيذ</li>
-                </ul>
-                <a href="https://t.me/WEGED0062" target="_blank" class="service-btn">
-                    اطلب الآن <i class="fas fa-arrow-left"></i>
-                </a>
-            </div>
-
-            <div class="service-card reveal" onclick="openServiceModal('passport')">
-                <div class="service-icon">
-                    <i class="fas fa-passport"></i>
-                </div>
-                <h3>خدمة حجز الجوازات</h3>
-                <p>خدمة حجز وتجديد الجوازات بسهولة وسرعة. إنجاز المعاملات بشكل احترافي وموثوق.</p>
-                <ul class="service-features">
-                    <li><i class="fas fa-check"></i> إجراءات سريعة</li>
-                    <li><i class="fas fa-check"></i> متابعة مستمرة</li>
-                    <li><i class="fas fa-check"></i> خدمة موثوقة</li>
-                </ul>
-                <a href="https://t.me/WEGED0062" target="_blank" class="service-btn">
-                    اطلب الآن <i class="fas fa-arrow-left"></i>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Products Section -->
-    <section class="products" id="products">
-        <div class="products-container">
-            <div class="section-header reveal">
-                <h2>منتجاتنا <span>المميزة</span></h2>
-                <p>اختر من مجموعتنا الواسعة من المنتجات والخدمات الرقمية</p>
-            </div>
-            <div class="products-tabs reveal">
-                <button class="tab-btn active" data-tab="all">
-                    <i class="fas fa-th"></i> الكل
-                </button>
-                <button class="tab-btn" data-tab="numbers">
-                    <i class="fas fa-mobile-alt"></i> شحن الأرقام
-                </button>
-                <button class="tab-btn" data-tab="games">
-                    <i class="fas fa-gamepad"></i> الألعاب
-                </button>
-                <button class="tab-btn" data-tab="apps">
-                    <i class="fas fa-star"></i> تفعيل مميز
-                </button>
-            </div>
-            <div class="products-grid" id="productsGrid">
-                <!-- Products will be populated by JavaScript -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="features" id="features">
-        <div class="section-header reveal">
-            <h2>لماذا <span>Smart STORE</span>؟</h2>
-            <p>نحن نقدم تجربة فريدة من نوعها في عالم الخدمات الرقمية</p>
-        </div>
-        <div class="features-grid">
-            <div class="feature-box reveal">
                 <i class="fas fa-bolt"></i>
-                <h4>سرعة فائقة</h4>
-                <p>تنفيذ الطلبات في أقل من 5 دقائق بشكل آلي وسريع</p>
+                خدمة سريعة وموثوقة 24/7
             </div>
-            <div class="feature-box reveal">
-                <i class="fas fa-shield-alt"></i>
-                <h4>أمان تام</h4>
-                <p>جميع المعاملات مشفرة وآمنة 100% مع ضمان الخصوصية</p>
-            </div>
-            <div class="feature-box reveal">
-                <i class="fas fa-headset"></i>
-                <h4>دعم 24/7</h4>
-                <p>فريق دعم متخصص جاهز لمساعدتك على مدار الساعة</p>
-            </div>
-            <div class="feature-box reveal">
-                <i class="fas fa-tags"></i>
-                <h4>أفضل الأسعار</h4>
-                <p>أسعار تنافسية مع عروض وخصومات يومية مميزة</p>
-            </div>
-            <div class="feature-box reveal">
-                <i class="fas fa-check-circle"></i>
-                <h4>جودة مضمونة</h4>
-                <p>نضمن جودة جميع خدماتنا مع إمكانية الاسترداد</p>
-            </div>
-            <div class="feature-box reveal">
-                <i class="fas fa-sync-alt"></i>
-                <h4>تحديث مستمر</h4>
-                <p>نضيف خدمات جديدة يومياً لتلبية جميع احتياجاتك</p>
+            <h1>متجر <span>Smart</span><br>خدمات رقمية متكاملة</h1>
+            <p>نوفر لك جميع الخدمات الرقمية بأفضل الأسعار وأسرع وقت - شحن الألعاب، تفعيل التطبيقات، رشق المتابعين، وحجز الجوازات</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">
+                    <i class="fas fa-th-large"></i>
+                    تصفح الخدمات
+                </a>
+                <a href="https://t.me/WEGED0062" target="_blank" class="btn btn-secondary">
+                    <i class="fab fa-telegram"></i>
+                    قناتنا على التيليجرام
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="cta" id="contact">
-        <div class="cta-container reveal">
-            <h2>جاهز للبدء؟</h2>
-            <p>انضم إلى آلاف العملاء السعداء واستمتع بخدماتنا الرقمية المتميزة. تواصل معنا الآن عبر Telegram.</p>
-            <div class="hero-buttons" style="justify-content: center;">
-                <a href="https://t.me/WEGED0062" target="_blank" class="btn-primary">
-                    <i class="fab fa-telegram"></i> تواصل الآن
-                </a>
+    <!-- Services -->
+    <section class="section" id="services">
+        <div class="section-header reveal">
+            <h2>خدمات <span>متجرنا</span></h2>
+            <p>اختر الخدمة التي تحتاجها وتواصل معنا مباشرة عبر التيليجرام أو الواتساب</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- Service 1: Telegram Stars -->
+            <div class="service-card reveal">
+                <img src="https://kimi-web-img.moonshot.cn/img/media.printables.com/9781ff81fbe5f0aa1584d1efbf477e641a364809.webp" alt="Telegram Stars" class="service-img">
+                <div class="service-body">
+                    <div class="service-icon" style="background: rgba(255,193,7,0.15); color: #ffc107;">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>شحن نجوم تيليجرام</h3>
+                    <p>اشحن نجوم التيليجرام بأفضل الأسعار واستمتع بمميزات حصرية في القنوات والبوتات</p>
+                    <div class="service-actions">
+                        <a href="https://t.me/WEGED0062" target="_blank" class="btn btn-primary">
+                            <i class="fab fa-telegram"></i> طلب عبر تيليجرام
+                        </a>
+                        <a href="https://wa.me/+963980971541" target="_blank" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> طلب عبر واتس
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 2: PUBG & Free Fire -->
+            <div class="service-card reveal">
+                <img src="https://kimi-web-img.moonshot.cn/img/safalb.com/c82c4384d041a2e1cd9d0a32cff3bd9a4de5dfea.jpeg" alt="PUBG Mobile" class="service-img">
+                <div class="service-body">
+                    <div class="service-icon" style="background: rgba(255,152,0,0.15); color: #ff9800;">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>شحن ألعاب PUBG & Free Fire</h3>
+                    <p>شحن UC ببجي موبايل ودايموندز فري فاير بأسعار تنافسية وتوصيل فوري</p>
+                    <div class="service-actions">
+                        <a href="https://t.me/WEGED0062" target="_blank" class="btn btn-primary">
+                            <i class="fab fa-telegram"></i> طلب عبر تيليجرام
+                        </a>
+                        <a href="https://wa.me/+963980971541" target="_blank" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> طلب عبر واتس
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 3: Free Fire -->
+            <div class="service-card reveal">
+                <img src="https://kimi-web-img.moonshot.cn/img/pic.bittopup.com/ee99a85f3b3648dcded40b6c424d1b4a16eb2cb7.jpg" alt="Free Fire" class="service-img">
+                <div class="service-body">
+                    <div class="service-icon" style="background: rgba(233,30,99,0.15); color: #e91e63;">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>شحن دايموندز فري فاير</h3>
+                    <p>احصل على الدايموندز بأسرع وقت ممكن واستمتع بشراء السكنات والأسلحة الحصرية</p>
+                    <div class="service-actions">
+                        <a href="https://t.me/WEGED0062" target="_blank" class="btn btn-primary">
+                            <i class="fab fa-telegram"></i> طلب عبر تيليجرام
+                        </a>
+                        <a href="https://wa.me/+963980971541" target="_blank" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> طلب عبر واتس
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 4: Telegram Premium -->
+            <div class="service-card reveal">
+                <img src="https://kimi-web-img.moonshot.cn/img/onlypult.com/acce838ae1145aa60b1a64149ce95b9bd65cae2b.webp" alt="Telegram Premium" class="service-img">
+                <div class="service-body">
+                    <div class="service-icon" style="background: rgba(0,136,204,0.15); color: #0088cc;">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <h3>تفعيل مميز تيليجرام</h3>
+                    <p>فعل حسابك بمميزات تيليجرام بريميوم: تحميل 4GB، ملصقات متحركة، بدون إعلانات</p>
+                    <div class="service-actions">
+                        <a href="https://t.me/WEGED0062" target="_blank" class="btn btn-primary">
+                            <i class="fab fa-telegram"></i> طلب عبر تيليجرام
+                        </a>
+                        <a href="https://wa.me/+963980971541" target="_blank" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> طلب عبر واتس
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 5: Paid Apps -->
+            <div class="service-card reveal">
+                <img src="https://kimi-web-img.moonshot.cn/img/cdn.prod.website-files.com/8129ce12e72f6b6c72d9c9066d051f94b34fc0da.jpg" alt="Paid Apps" class="service-img">
+                <div class="service-body">
+                    <div class="service-icon" style="background: rgba(76,175,80,0.15); color: #4caf50;">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>شحن جميع التطبيقات المدفوعة</h3>
+                    <p>بطاقات جوجل بلاي، آيتونز، سبوتيفاي، نتفليكس، وأي تطبيق مدفوع آخر تحتاجه</p>
+                    <div class="service-actions">
+                        <a href="https://t.me/WEGED0062" target="_blank" class="btn btn-primary">
+                            <i class="fab fa-telegram"></i> طلب عبر تيليجرام
+                        </a>
+                        <a href="https://wa.me/+963980971541" target="_blank" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> طلب عبر واتس
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 6: Social Media -->
+            <div class="service-card reveal">
+                <img src="https://kimi-web-img.moonshot.cn/img/digitalguider.com/23e891e0a4c10a85850e663fdcb8625c4109ceb7.png" alt="Social Media" class="service-img">
+                <div class="service-body">
+                    <div class="service-icon" style="background: rgba(156,39,176,0.15); color: #9c27b0;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>رشق حسابات التواصل الاجتماعي</h3>
+                    <p>زيادة متابعين، لايكات، مشاهدات، وتفاعل حقيقي على انستغرام، تيك توك، يوتيوب</p>
+                    <div class="service-actions">
+                        <a href="https://t.me/WEGED0062" target="_blank" class="btn btn-primary">
+                            <i class="fab fa-telegram"></i> طلب عبر تيليجرام
+                        </a>
+                        <a href="https://wa.me/+963980971541" target="_blank" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> طلب عبر واتس
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 7: Passport -->
+            <div class="service-card reveal">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.us-passport-service-guide.com/4b635431eaa7726659debf4ddde84a8b9db904f3.png" alt="Passport" class="service-img">
+                <div class="service-body">
+                    <div class="service-icon" style="background: rgba(3,169,244,0.15); color: #03a9f4;">
+                        <i class="fas fa-passport"></i>
+                    </div>
+                    <h3>خدمة حجز جوازات سفر</h3>
+                    <p>نساعدك في حجز مواعيد جوازات السفر بكل سهولة ويسر مع متابعة كاملة للإجراءات</p>
+                    <div class="service-actions">
+                        <a href="https://t.me/WEGED0062" target="_blank" class="btn btn-primary">
+                            <i class="fab fa-telegram"></i> طلب عبر تيليجرام
+                        </a>
+                        <a href="https://wa.me/+963980971541" target="_blank" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> طلب عبر واتس
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 8: WhatsApp & Telegram Numbers -->
+            <div class="service-card reveal">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.numeroesim.com/18f710f685e37006c9eff6995755b4a96111ebf4.png" alt="WhatsApp Numbers" class="service-img">
+                <div class="service-body">
+                    <div class="service-icon" style="background: rgba(37,211,102,0.15); color: #25d366;">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>تفعيل أرقام واتس وتيليجرام</h3>
+                    <p>أرقام وهمية وحقيقية لتفعيل واتساب وتيليجرام بأرقام من مختلف الدول</p>
+                    <div class="service-actions">
+                        <a href="https://t.me/WEGED0062" target="_blank" class="btn btn-primary">
+                            <i class="fab fa-telegram"></i> طلب عبر تيليجرام
+                        </a>
+                        <a href="https://wa.me/+963980971541" target="_blank" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> طلب عبر واتس
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+        <div class="section-header reveal">
+            <h2>لماذا <span>تختارنا؟</span></h2>
+            <p>نحن نقدم خدمة متميزة تضمن لك أفضل تجربة</p>
+        </div>
+        <div class="features reveal">
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h4>سرعة فائقة</h4>
+                    <p>تسليم الخدمات في أسرع وقت ممكن</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4>أمان تام</h4>
+                    <p>حماية كاملة لبياناتك وخصوصيتك</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-tags"></i></div>
+                    <h4>أسعار تنافسية</h4>
+                    <p>أفضل الأسعار في السوق مع جودة عالية</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    <h4>دعم 24/7</h4>
+                    <p>فريق دعم متواجد على مدار الساعة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+        <div class="section-header reveal">
+            <h2>تواصل <span>معنا</span></h2>
+            <p>اخنر الطريقة التي تناسبك للتواصل - نحن هنا لمساعدتك</p>
+        </div>
+        <div class="contact-section reveal">
+            <div class="contact-content">
+                <h2>جاهز لطلب خدمتك؟</h2>
+                <p>تواصل معنا الآن عبر التيليجرام أو الواتساب واختر الخدمة التي تريدها</p>
+                <div class="contact-options">
+                    <a href="https://t.me/WEGED0062" target="_blank" class="contact-card telegram">
+                        <i class="fab fa-telegram"></i>
+                        <h4>قناتنا على التيليجرام</h4>
+                        <span>@WEGED0062</span>
+                    </a>
+                    <a href="https://wa.me/+963980971541" target="_blank" class="contact-card whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        <h4>واتساب</h4>
+                        <span>+963 980 971 541</span>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer>
-        <div class="footer-container">
-            <div class="footer-grid">
-                <div class="footer-about">
-                    <div class="footer-brand">
-                        <div class="logo-icon">
-                            <i class="fas fa-bolt"></i>
-                        </div>
-                        <span class="logo-text">Smart STORE</span>
-                    </div>
-                    <p>وجهتك الأولى والموثوقة لجميع الخدمات الرقمية. نقدم لك تجربة سلسة وآمنة في عالم التقنية.</p>
-                    <div class="footer-social">
-                        <a href="https://t.me/WEGED0062" target="_blank" class="social-link">
-                            <i class="fab fa-telegram"></i>
-                        </a>
-                        <a href="#" class="social-link">
-                            <i class="fab fa-whatsapp"></i>
-                        </a>
-                        <a href="#" class="social-link">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a href="#" class="social-link">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="footer-links">
-                    <h4>خدماتنا</h4>
-                    <ul>
-                        <li><a href="#"><i class="fas fa-chevron-left"></i> شحن نجوم</a></li>
-                        <li><a href="#"><i class="fas fa-chevron-left"></i> قسم الألعاب</a></li>
-                        <li><a href="#"><i class="fas fa-chevron-left"></i> تفعيل مميز</a></li>
-                        <li><a href="#"><i class="fas fa-chevron-left"></i> شحن التطبيقات</a></li>
-                    </ul>
-                </div>
-                <div class="footer-links">
-                    <h4>روابط سريعة</h4>
-                    <ul>
-                        <li><a href="#home"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
-                        <li><a href="#services"><i class="fas fa-chevron-left"></i> خدماتنا</a></li>
-                        <li><a href="#products"><i class="fas fa-chevron-left"></i> المنتجات</a></li>
-                        <li><a href="#contact"><i class="fas fa-chevron-left"></i> تواصل معنا</a></li>
-                    </ul>
-                </div>
-                <div class="footer-links">
-                    <h4>تواصل معنا</h4>
-                    <ul>
-                        <li><a href="https://t.me/WEGED0062" target="_blank"><i class="fab fa-telegram"></i> Telegram</a></li>
-                        <li><a href="https://wa.me/+963980971541" target="_blank><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
-                        <li><a href="hammoudalabdullah18319@gmail.com"><i class="fas fa-envelope"></i> البريد الإلكتروني</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>© 2025 Smart STORE. جميع الحقوق محفوظة.</p>
-            </div>
-        </div>
+    <footer class="footer">
+        <p>© 2026 متجر WEGED - جميع الحقوق محفوظة</p>
+        <p style="margin-top: 8px;">
+            <a href="https://t.me/WEGED0062" target="_blank"><i class="fab fa-telegram"></i> @WEGED0062</a>
+            &nbsp;|&nbsp;
+            <a href="https://wa.me/+963980971541" target="_blank"><i class="fab fa-whatsapp"></i> +963 980 971 541</a>
+        </p>
     </footer>
 
-    <!-- Service Modal -->
-    <div class="modal-overlay" id="serviceModal">
-        <div class="modal">
-            <button class="modal-close" onclick="closeModal()">
-                <i class="fas fa-times"></i>
-            </button>
-            <div class="modal-icon" id="modalIcon">
-                <i class="fas fa-mobile-alt"></i>
-            </div>
-            <h3 id="modalTitle">طلب خدمة</h3>
-            <p id="modalDesc">املأ النموذج وسنتواصل معك فوراً عبر Telegram</p>
-            <form class="modal-form" onsubmit="submitOrder(event)">
-                <input type="text" placeholder="الاسم الكامل" required>
-                <input type="tel" placeholder="رقم الجوال" required>
-                <select id="serviceSelect" required>
-                    <option value="">اختر الخدمة</option>
-                    <option value="numbers">شحن نجوم تيليجرام</option>
-                    <option value="games">قسم الألعاب</option>
-                    <option value="premium">تفعيل مميز تيليجرام</option>
-                    <option value="apps">شحن التطبيقات</option>
-                    <option value="social">التواصل الاجتماعي</option>
-                    <option value="passport">حجز الجوازات</option>
-                </select>
-                <textarea placeholder="تفاصيل الطلب..." required></textarea>
-                <button type="submit" class="modal-submit">
-                    <i class="fab fa-telegram"></i> إرسال الطلب
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Toast -->
-    <div class="toast" id="toast">
-        <div class="toast-icon">
-            <i class="fas fa-check"></i>
-        </div>
-        <div class="toast-content">
-            <h4>تم إرسال الطلب!</h4>
-            <p>سنتواصل معك فوراً عبر Telegram</p>
-        </div>
-    </div>
-
     <script>
-        // Loading Screen
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('loader').classList.add('hidden');
-            }, 1500);
-        });
-
         // Particles
-        const canvas = document.getElementById('particles-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2 + 0.5;
-                this.speedX = (Math.random() - 0.5) * 0.5;
-                this.speedY = (Math.random() - 0.5) * 0.5;
-                this.opacity = Math.random() * 0.5 + 0.1;
-            }
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-                if (this.x > canvas.width) this.x = 0;
-                if (this.x < 0) this.x = canvas.width;
-                if (this.y > canvas.height) this.y = 0;
-                if (this.y < 0) this.y = canvas.height;
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(99, 102, 241, ${this.opacity})`;
-                ctx.fill();
-            }
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDuration = (10 + Math.random() * 20) + 's';
+            p.style.animationDelay = Math.random() * 10 + 's';
+            p.style.width = (2 + Math.random() * 4) + 'px';
+            p.style.height = p.style.width;
+            particlesContainer.appendChild(p);
         }
 
-        for (let i = 0; i < 100; i++) {
-            particles.push(new Particle());
-        }
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => {
-                p.update();
-                p.draw();
-            });
-            requestAnimationFrame(animateParticles);
-        }
-        animateParticles();
-
-        // Navbar Scroll
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-
-        // Mobile Menu
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const navLinks = document.getElementById('navLinks');
-        mobileMenuBtn.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
-
-        // Smooth Scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    navLinks.classList.remove('active');
-                }
-            });
-        });
-
-        // Reveal on Scroll
-        const revealElements = document.querySelectorAll('.reveal');
-        const revealObserver = new IntersectionObserver((entries) => {
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('active');
@@ -1568,149 +763,16 @@
             });
         }, { threshold: 0.1 });
 
-        revealElements.forEach(el => revealObserver.observe(el));
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-        // Counter Animation
-        const counters = document.querySelectorAll('.stat-number');
-        const counterObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const target = parseInt(entry.target.getAttribute('data-count'));
-                    let current = 0;
-                    const increment = target / 50;
-                    const timer = setInterval(() => {
-                        current += increment;
-                        if (current >= target) {
-                            entry.target.textContent = target.toLocaleString() + (target === 99 ? '%' : '+');
-                            clearInterval(timer);
-                        } else {
-                            entry.target.textContent = Math.floor(current).toLocaleString() + (target === 99 ? '%' : '+');
-                        }
-                    }, 40);
-                    counterObserver.unobserve(entry.target);
-                }
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
             });
-        }, { threshold: 0.5 });
-
-        counters.forEach(counter => counterObserver.observe(counter));
-
-        // Products Data - بدون أسعار
-        const products = [
-            { id: 1, name: 'شحن نجوم - باقات متنوعة', category: 'numbers', icon: 'fa-mobile-alt', desc: 'رصيد نجوم سريع وآمن بجميع الباقات' },
-            { id: 2, name: 'أرقام مميزة نجوم', category: 'numbers', icon: 'fa-sim-card', desc: 'أرقام مختارة ومميزة متوفرة الآن' },
-            { id: 3, name: 'PUBG Mobile - شحن UC', category: 'games', icon: 'fa-gamepad', desc: 'شحن فوري لجميع باقات UC' },
-            { id: 4, name: 'Free Fire - شحن Diamonds', category: 'games', icon: 'fa-fire', desc: 'جميع باقات الجواهر متاحة' },
-            { id: 5, name: 'Call of Duty - CP', category: 'games', icon: 'fa-crosshairs', desc: 'شحن نقاط COD Points' },
-            { id: 6, name: 'Netflix Premium', category: 'apps', icon: 'fa-play', desc: 'اشتراك شهر كامل - حساب رسمي' },
-            { id: 7, name: 'Spotify Premium', category: 'apps', icon: 'fa-music', desc: 'استماع بدون إعلانات' },
-            { id: 8, name: 'YouTube Premium', category: 'apps', icon: 'fa-youtube', desc: 'مشاهدة بدون إعلانات + تحميل' },
-            { id: 9, name: 'VPN Pro', category: 'apps', icon: 'fa-shield-alt', desc: 'اتصال آمن وسريع' },
-            { id: 10, name: 'Apple Music', category: 'apps', icon: 'fa-apple', desc: 'جميع الميزات المميزة' },
-            { id: 11, name: 'Canva Pro', category: 'apps', icon: 'fa-palette', desc: 'تصميم احترافي بلا حدود' },
-            { id: 12, name: 'ChatGPT Plus', category: 'apps', icon: 'fa-robot', desc: 'وصول كامل للميزات المتقدمة' },
-        ];
-
-        // Render Products - بدون أسعار
-        function renderProducts(filter = 'all') {
-            const grid = document.getElementById('productsGrid');
-            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
-
-            grid.innerHTML = filtered.map(product => `
-                <div class="product-card reveal">
-                    <div class="product-image">
-                        <i class="fas ${product.icon}"></i>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-tag">${getCategoryName(product.category)}</span>
-                        <h4>${product.name}</h4>
-                        <p>${product.desc}</p>
-                        <button class="product-btn" onclick="openServiceModal('${product.category}')">
-                            <i class="fab fa-telegram"></i> استفسر عبر Telegram
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-
-            document.querySelectorAll('.product-card.reveal').forEach(el => revealObserver.observe(el));
-        }
-
-        function getCategoryName(cat) {
-            const names = { numbers: 'شحن أرقام', games: 'ألعاب', apps: 'تفعيل مميز' };
-            return names[cat] || cat;
-        }
-
-        renderProducts();
-
-        // Tab Filtering
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                renderProducts(btn.dataset.tab);
-            });
-        });
-
-        // Modal Functions
-        function openServiceModal(service) {
-            const modal = document.getElementById('serviceModal');
-            const select = document.getElementById('serviceSelect');
-            const title = document.getElementById('modalTitle');
-            const icon = document.getElementById('modalIcon');
-
-            const icons = {
-                numbers: 'fa-mobile-alt',
-                games: 'fa-gamepad',
-                premium: 'fa-crown',
-                apps: 'fa-star',
-                social: 'fa-hashtag',
-                passport: 'fa-passport'
-            };
-
-            const titles = {
-                numbers: 'طلب شحن نجوم',
-                games: 'طلب شحن ألعاب',
-                premium: 'طلب تفعيل مميز',
-                apps: 'طلب شحن تطبيقات',
-                social: 'طلب خدمات سوشيال',
-                passport: 'طلب حجز جواز'
-            };
-
-            select.value = service;
-            title.textContent = titles[service] || 'طلب خدمة';
-            icon.innerHTML = `<i class="fas ${icons[service] || 'fa-mobile-alt'}"></i>`;
-
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal() {
-            document.getElementById('serviceModal').classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        document.getElementById('serviceModal').addEventListener('click', (e) => {
-            if (e.target === e.currentTarget) closeModal();
-        });
-
-        // Submit Order
-        function submitOrder(e) {
-            e.preventDefault();
-            closeModal();
-
-            const toast = document.getElementById('toast');
-            toast.classList.add('show');
-
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
-
-            setTimeout(() => {
-                window.open('https://t.me/WEGED0062', '_blank');
-            }, 1000);
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeModal();
         });
     </script>
 </body>
